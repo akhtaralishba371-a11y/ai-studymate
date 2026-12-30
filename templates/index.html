@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sm-main" id="sm-main" tabindex="-1">
+                    <section class="sm-home-intro" aria-labelledby="sm-home-heading">
+                        <span class="sm-eyebrow" id="sm-greeting">
+                        </span>
+                        <h1 class="sm-page-title" id="sm-home-heading">
+                            What are we learning today?
+                        </h1>
+                        <p class="sm-page-description">
+                            A space to think, plan, and work things out.
+                        </p>
+                        <form class="sm-home-composer sm-composer" id="sm-home-form" novalidate>
+                            <label class="sm-sr-only" for="sm-home-prompt">
+                                Ask StudyMate a question
+                            </label>
+                            <textarea id="sm-home-prompt" name="prompt" rows="2" maxlength="4000" placeholder="Ask anything about your studies..." aria-describedby="sm-home-error"></textarea>
+                            <p class="sm-field-error" id="sm-home-error" aria-live="polite">
+                            </p>
+                            <div class="sm-composer-controls">
+                                <span class="sm-composer-hint">
+                                    <span data-icon="ai" aria-hidden="true">
+                                    </span>
+                                    Ask StudyMate
+                                </span>
+                                <button type="submit" class="sm-send-button" aria-label="Send to StudyMate">
+                                    <span data-icon="send" aria-hidden="true">
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                        <div class="sm-home-shortcuts">
+                            <button type="button" class="sm-prompt-chip" data-home-suggestion="Explain a difficult concept from my study notes in simple terms.">
+                                <span data-icon="ai" aria-hidden="true">
+                                </span>
+                                Explain a concept
+                            </button>
+                            <a class="sm-prompt-chip" href="{{ url_for('planner') }}">
+                                <span data-icon="planner" aria-hidden="true">
+                                </span>
+                                Plan my week
+                            </a>
+                            <a class="sm-prompt-chip" href="#sm-agenda">
+                                <span data-icon="assignments" aria-hidden="true">
+                                </span>
+                                Check deadlines
+                            </a>
+                        </div>
+                    </section>
+                    <section class="sm-home-agenda" id="sm-agenda" aria-labelledby="sm-agenda-title">
+                        <div class="sm-home-agenda-head">
+                            <h2 id="sm-agenda-title">
+                                Your day, at a glance
+                            </h2>
+                            <span class="sm-welcome-date" id="sm-greeting-date">
+                            </span>
+                        </div>
+                        <div class="sm-stats-overview">
+                            <section class="sm-stats-strip" id="sm-stats" aria-label="Workspace statistics">
+                            </section>
+                            <section class="sm-average-tile" id="sm-average" aria-label="Overall average">
+                            </section>
+                        </div>
+                        <section class="sm-deadlines">
+                            <div class="sm-panel-heading">
+                                <h3 class="sm-section-label">
+                                    Coming up
+                                    <span id="sm-deadline-count">
+                                    </span>
+                                </h3>
+                                <a href="{{ url_for('assignments') }}" class="sm-text-button">
+                                    All assignments
+                                </a>
+                            </div>
+                            <div id="sm-deadline-list">
+                            </div>
+                            <div class="sm-panel-foot">
+                                <span id="sm-deadline-footnote">
+                                </span>
+                                <button class="sm-text-button" data-add="assignment">
+                                    <span data-icon="plus" aria-hidden="true">
+                                    </span>
+                                    Add assignment
+                                </button>
+                            </div>
+                        </section>
+                        <div class="sm-home-insights">
+                            <section class="sm-week">
+                                <div class="sm-panel-heading">
+                                    <h3 class="sm-section-label">
+                                        This week
+                                    </h3>
+                                    <a href="{{ url_for('planner') }}" class="sm-text-button">
+                                        Open planner
+                                    </a>
+                                </div>
+                                <div class="sm-week-chart" id="sm-week-chart" role="img" aria-label="Planned study hours for each day this week">
+                                </div>
+                                <div class="sm-panel-foot">
+                                    <span class="sm-week-total" id="sm-week-total">
+                                    </span>
+                                </div>
+                            </section>
+                            <section class="sm-progress-panel">
+                                <div class="sm-panel-heading">
+                                    <h3 class="sm-section-label">
+                                        Your progress
+                                    </h3>
+                                </div>
+                                <div class="sm-progress-content" id="sm-progress-content">
+                                </div>
+                            </section>
+                        </div>
+                        <div class="sm-next-deadline" id="sm-next-deadline">
+                        </div>
+                        <div class="sm-quick-add">
+                            <span class="sm-eyebrow">
+                                Add to your workspace
+                            </span>
+                            <button class="sm-text-button" data-add="course">
+                                <span data-icon="plus" aria-hidden="true">
+                                </span>
+                                Course
+                            </button>
+                            <button class="sm-text-button" data-add="assignment">
+                                <span data-icon="plus" aria-hidden="true">
+                                </span>
+                                Assignment
+                            </button>
+                            <button class="sm-text-button" data-add="session">
+                                <span data-icon="plus" aria-hidden="true">
+                                </span>
+                                Study session
+                            </button>
+                        </div>
+                    </section>
+                </main>
+{% endblock %}

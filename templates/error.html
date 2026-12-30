@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ status }} - StudyMate</title>
+        <link rel="icon" href="{{ url_for('static', filename='assets/images/favicon.svg') }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <main class="sm-empty">
+            <h1>{{ status }}</h1>
+            <p>{{ message }}</p>
+            <a class="sm-button sm-button-primary" href="{{ url_for('dashboard') }}">Back to StudyMate</a>
+        </main>
+    </body>
+</html>

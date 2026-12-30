@@ -1,0 +1,287 @@
+[
+  {
+    "title": "Binary trees, one branch at a time.",
+    "intro": "A binary tree is a way to organize information in a hierarchy. Each node holds a value and can have up to two children, usually called left and right.",
+    "analogy": "Think of a series of yes-or-no decisions. At each point, you follow one of two branches until you reach the answer. A tree gives those choices a structure.",
+    "points": [
+      "The root is the first node; a leaf is a node without children.",
+      "Preorder visits root, left subtree, then right subtree. Inorder visits left, root, then right. Postorder visits left, right, then root.",
+      "A binary search tree adds an ordering rule: smaller keys go left and larger keys go right, assuming unique keys.",
+      "Search in a balanced binary search tree takes O(log n) time. A highly skewed tree can take O(n)."
+    ],
+    "practice": "Draw a tree with root 4, left child 2, and right child 6. Its inorder traversal is 2, 4, 6. Now add 1 beneath 2 and repeat the traversal.",
+    "quiz": [
+      [
+        "What is the maximum number of children of a binary-tree node?",
+        "Two",
+        "One",
+        "Three",
+        "Unlimited",
+        "By definition, each node in a binary tree has at most two children."
+      ],
+      [
+        "Which traversal visits the root first?",
+        "Preorder",
+        "Inorder",
+        "Postorder",
+        "Reverse inorder",
+        "Preorder follows root, left subtree, right subtree."
+      ],
+      [
+        "What is a node with no children called?",
+        "A leaf",
+        "A root",
+        "An edge",
+        "A sibling",
+        "A leaf has no children; the root is the topmost node."
+      ],
+      [
+        "Which traversal produces sorted keys in a binary search tree?",
+        "Inorder",
+        "Preorder",
+        "Postorder",
+        "Level order",
+        "The left-root-right ordering of inorder traversal respects the search-tree ordering rule."
+      ],
+      [
+        "What is the typical search complexity of a balanced binary search tree?",
+        "O(log n)",
+        "O(n²)",
+        "O(1) for all searches",
+        "O(n log n)",
+        "A balanced tree has logarithmic height, so each comparison removes roughly half the remaining possibilities."
+      ],
+      [
+        "What is the worst-case search complexity of a skewed binary search tree?",
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n³)",
+        "A skewed tree can behave like a linked list, requiring a visit to every node."
+      ],
+      [
+        "Which traversal visits the root last?",
+        "Postorder",
+        "Preorder",
+        "Level order",
+        "Inorder",
+        "Postorder visits both subtrees before the root."
+      ],
+      [
+        "Which structure supports breadth-first, level-order traversal?",
+        "A queue",
+        "A stack only",
+        "A hash key",
+        "A sorted array only",
+        "A queue processes nodes in the order they are discovered, level by level."
+      ],
+      [
+        "In a binary search tree with unique keys, where are keys smaller than the root?",
+        "In its left subtree",
+        "Always in its right subtree",
+        "Only at the root",
+        "Outside the tree",
+        "The binary search tree property places smaller keys in the left subtree."
+      ],
+      [
+        "For a tree with n nodes, how many edges connect the nodes?",
+        "n − 1",
+        "n",
+        "2n",
+        "n²",
+        "A connected tree with n nodes always has n − 1 edges."
+      ]
+    ],
+    "pattern": "binary|tree|traversal|algorithm|data structure"
+  },
+  {
+    "title": "Integration is accumulation.",
+    "intro": "Integration adds up many small contributions to find a total. A definite integral can represent signed area under a curve, or accumulated change over an interval.",
+    "analogy": "Imagine tracking a journey. Speed tells you how quickly position changes. Integrating velocity over time tells you the net change in position.",
+    "points": [
+      "An indefinite integral finds a family of antiderivatives and includes an arbitrary constant C.",
+      "A definite integral has upper and lower limits and produces a number.",
+      "The fundamental theorem of calculus connects differentiation and integration: evaluate an antiderivative at the upper limit and subtract its value at the lower limit.",
+      "For n ≠ −1, the integral of xⁿ is xⁿ⁺¹/(n+1) + C."
+    ],
+    "practice": "For the integral of 2x from 0 to 3, an antiderivative is x². Evaluate 3² − 0² to get 9.",
+    "quiz": [
+      [
+        "What does a definite integral of velocity over time measure?",
+        "Net displacement",
+        "Instantaneous acceleration",
+        "Mass",
+        "Maximum speed",
+        "Velocity is the rate of change of position, so its integral gives displacement."
+      ],
+      [
+        "What is an antiderivative of 2x?",
+        "x² + C",
+        "2 + C",
+        "2x² + C",
+        "x + C",
+        "Differentiating x² gives 2x."
+      ],
+      [
+        "Why include C in an indefinite integral?",
+        "Differentiation removes additive constants",
+        "It sets all answers to zero",
+        "It is always the upper limit",
+        "It represents multiplication",
+        "Every function differing by a constant has the same derivative."
+      ],
+      [
+        "What is the integral of 2x from 0 to 3?",
+        "9",
+        "6",
+        "3",
+        "18",
+        "Use the antiderivative x²: 3² − 0² = 9."
+      ],
+      [
+        "How do you evaluate an integral using an antiderivative F?",
+        "F(b) − F(a)",
+        "F(a) − F(b)",
+        "F(a) × F(b)",
+        "F(b) + F(a)",
+        "The fundamental theorem gives the upper endpoint value minus the lower endpoint value."
+      ],
+      [
+        "Which power is excluded from the usual power rule for integration?",
+        "−1",
+        "0",
+        "1",
+        "2",
+        "The integral of 1/x is ln|x| + C instead."
+      ],
+      [
+        "What happens when you reverse the limits of a definite integral?",
+        "Its sign reverses",
+        "Its value always doubles",
+        "It always becomes zero",
+        "Nothing changes",
+        "Reversing the direction of accumulation multiplies the integral by −1."
+      ],
+      [
+        "What is the definite integral over an interval of zero length?",
+        "0",
+        "1",
+        "Infinity",
+        "C only",
+        "No interval means no accumulated signed area."
+      ],
+      [
+        "Which operation reverses integration for a continuous integrand?",
+        "Differentiation",
+        "Squaring",
+        "Rounding",
+        "Multiplication by zero",
+        "The fundamental theorem links an accumulation function to its derivative."
+      ],
+      [
+        "Does a definite integral always equal geometric area?",
+        "No, it counts signed area",
+        "Yes, even below the axis",
+        "Only for negative functions",
+        "It never represents area",
+        "Contributions below the horizontal axis are negative; geometric area uses absolute values."
+      ]
+    ],
+    "pattern": "integral|integration|calculus|derivative"
+  },
+  {
+    "title": "From sunlight to stored energy.",
+    "intro": "Photosynthesis is the process plants, algae, and some bacteria use to convert light energy into chemical energy. In plants, it takes place in chloroplasts.",
+    "analogy": "Think of a leaf as a solar-powered kitchen. Light supplies energy, while carbon dioxide and water provide ingredients for making sugars.",
+    "points": [
+      "Chlorophyll absorbs light, especially in the blue and red regions of the visible spectrum.",
+      "Light-dependent reactions in thylakoid membranes produce ATP and NADPH and release oxygen from water.",
+      "The Calvin cycle in the stroma uses ATP and NADPH to fix carbon dioxide into molecules that can be used to make sugars.",
+      "Photosynthesis stores energy in chemical bonds; cellular respiration releases energy from fuel molecules."
+    ],
+    "practice": "Explain why a plant needs both light and carbon dioxide. Light supplies energy; carbon dioxide supplies carbon for organic molecules.",
+    "quiz": [
+      [
+        "Where does photosynthesis occur in plant cells?",
+        "Chloroplasts",
+        "Nuclei only",
+        "Ribosomes",
+        "Cell walls only",
+        "Chloroplasts contain the machinery for the light reactions and Calvin cycle."
+      ],
+      [
+        "What pigment absorbs light for plant photosynthesis?",
+        "Chlorophyll",
+        "Hemoglobin",
+        "Keratin",
+        "Insulin",
+        "Chlorophyll absorbs light energy in the chloroplast."
+      ],
+      [
+        "What is the source of oxygen released in photosynthesis?",
+        "Water",
+        "Carbon dioxide",
+        "Glucose",
+        "Nitrogen",
+        "Water is split during light-dependent reactions, releasing oxygen."
+      ],
+      [
+        "Where are the light-dependent reactions located?",
+        "Thylakoid membranes",
+        "The nucleus",
+        "The cell wall",
+        "The cytoskeleton",
+        "The photosystems and electron transport chain are in thylakoid membranes."
+      ],
+      [
+        "What supplies carbon for the Calvin cycle?",
+        "Carbon dioxide",
+        "Oxygen",
+        "Sunlight alone",
+        "ATP alone",
+        "Carbon dioxide is fixed into organic molecules."
+      ],
+      [
+        "Where does the Calvin cycle occur?",
+        "Stroma",
+        "Cell wall",
+        "Nucleus",
+        "Ribosome",
+        "The stroma is the fluid-filled space surrounding thylakoids."
+      ],
+      [
+        "What do the light reactions produce for the Calvin cycle?",
+        "ATP and NADPH",
+        "Only glucose",
+        "Only nitrogen",
+        "DNA and RNA",
+        "ATP supplies energy and NADPH supplies reducing power."
+      ],
+      [
+        "What energy conversion occurs in photosynthesis?",
+        "Light to chemical energy",
+        "Chemical to nuclear energy",
+        "Heat to sound",
+        "Sound to light",
+        "Light energy is stored in chemical bonds."
+      ],
+      [
+        "Which organisms can carry out photosynthesis?",
+        "Plants, algae, and some bacteria",
+        "Only mammals",
+        "Only fungi",
+        "All viruses",
+        "Photosynthesis occurs in several groups of organisms."
+      ],
+      [
+        "Why do many leaves appear green?",
+        "They reflect or transmit much green light",
+        "They absorb only green light",
+        "They emit oxygen as green light",
+        "They contain no pigments",
+        "Chlorophyll absorbs red and blue light more strongly than green light."
+      ]
+    ],
+    "pattern": "photosynthesis|chlorophyll|chloroplast"
+  }
+]

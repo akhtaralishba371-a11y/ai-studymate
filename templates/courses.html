@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sm-main" id="sm-main" tabindex="-1">
+                    <div class="sm-page-header">
+                        <div>
+                            <span class="sm-eyebrow">
+                                YOUR WORKSPACE / COURSES
+                            </span>
+                            <h1 class="sm-page-title">
+                                Courses
+                            </h1>
+                            <p class="sm-page-description">
+                                Everything you are learning, in one place.
+                            </p>
+                        </div>
+                        <div class="sm-header-actions">
+                            <button type="button" class="sm-button sm-button-primary" data-add="course">
+                                <span data-icon="plus" aria-hidden="true">
+                                </span>
+                                Add course
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sm-filter-bar">
+                        <div class="sm-search">
+                            <span data-icon="search" aria-hidden="true">
+                            </span>
+                            <label class="sm-sr-only" for="sm-course-search">
+                                Search courses
+                            </label>
+                            <input type="search" id="sm-course-search" name="course-search" placeholder="Search your courses…">
+                        </div>
+                        <p class="sm-index-summary" id="sm-course-count">
+                        </p>
+                    </div>
+                    <section class="sm-panel" id="sm-courses-list" aria-label="Course collection">
+                    </section>
+                    <div class="sm-editorial-note">
+                        <em>
+                            Make room for the things you’re curious about.
+                        </em>
+                        <span>
+                            Your personal course collection.
+                        </span>
+                    </div>
+                </main>
+{% endblock %}

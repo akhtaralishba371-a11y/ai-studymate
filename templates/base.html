@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="AI StudyMate — a calmer space to organize your courses, plan your studies, and make a little progress every day.">
+        <title>{{ page_label }} &mdash; StudyMate</title>
+        <link rel="icon" href="{{ url_for('static', filename='assets/images/favicon.svg') }}" type="image/svg+xml">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <script type="application/json" id="sm-bootstrap">{{ bootstrap | tojson }}</script>
+        <script src="{{ url_for('static', filename='js/store.js') }}">
+        </script>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+        <script src="{{ url_for('static', filename='js/ui.js') }}" defer>
+        </script>
+        <script src="{{ url_for('static', filename='js/' ~ page_script ~ '.js') }}" defer>
+        </script>
+    </head>
+    <body data-page="{{ page_id }}">
+        <a class="sm-skip" href="#sm-main">
+            Skip to content
+        </a>
+        <!-- BASE LAYOUT START -->
+        <aside class="sm-sidebar" id="sm-sidebar" aria-label="Workspace navigation">
+            <div class="sm-sidebar-head">
+                <a class="sm-brand" href="{{ url_for('dashboard') }}" aria-label="StudyMate home">
+                    <span class="sm-brand-symbol">
+                        <span data-icon="brand" aria-hidden="true">
+                        </span>
+                    </span>
+                    <span class="sm-brand-name">
+                        StudyMate
+                        <small>
+                            AI
+                        </small>
+                    </span>
+                </a>
+                <button type="button" class="sm-icon-button" data-sidebar-toggle aria-label="Collapse sidebar" aria-controls="sm-sidebar" aria-expanded="true">
+                    <span data-icon="sidebar" aria-hidden="true">
+                    </span>
+                </button>
+            </div>
+            <a href="{{ url_for('ai_assistant') }}" class="sm-new-chat" aria-label="Start a new study chat">
+                <span data-icon="edit" aria-hidden="true">
+                </span>
+                <span>
+                    New chat
+                </span>
+            </a>
+            <span class="sm-nav-label">
+                Workspace
+            </span>
+            <nav class="sm-nav" id="sm-nav" aria-label="Main navigation">
+            </nav>
+            <section class="sm-sidebar-history">
+                <h2 class="sm-section-label">
+                    Recent chats
+                </h2>
+                <div id="sm-ai-history">
+                </div>
+            </section>
+            <div class="sm-sidebar-bottom">
+                <div class="sm-sidebar-progress" id="sm-sidebar-progress">
+                </div>
+                <button type="button" class="sm-sidebar-button" id="sm-theme-toggle" aria-label="Toggle light and dark appearance">
+                </button>
+                <button type="button" class="sm-sidebar-button" data-settings>
+                    <span data-icon="settings" aria-hidden="true">
+                    </span>
+                    <span>
+                        Settings
+                    </span>
+                </button>
+                <div class="sm-profile">
+                    <span class="sm-avatar" data-initial aria-hidden="true">
+                    </span>
+                    <div>
+                        <span class="sm-profile-name" data-student-name>
+                        </span>
+                        <span class="sm-profile-caption">
+                            Personal workspace
+                        </span>
+                    </div>
+                </div>
+            </aside>
+            <button class="sm-scrim" type="button" data-sidebar-close aria-label="Close navigation" tabindex="-1">
+            </button>
+            <div class="sm-shell">
+                <header class="sm-topbar">
+                    <button type="button" class="sm-icon-button sm-topbar-toggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-controls="sm-sidebar" aria-expanded="true">
+                        <span data-icon="sidebar" aria-hidden="true">
+                        </span>
+                    </button>
+                    <div class="sm-breadcrumb">
+                        <strong>{{ "StudyMate" if page_id in ["dashboard", "ai"] else page_label }}</strong>
+                    </div>
+                    <div class="sm-topbar-right">
+                        <span class="sm-top-date" id="sm-top-date">
+                        </span>
+                        <button type="button" class="sm-icon-button" data-settings aria-label="Open settings">
+                            <span data-icon="settings" aria-hidden="true">
+                            </span>
+                        </button>
+                        <span class="sm-avatar" data-initial aria-hidden="true">
+                        </span>
+                    </div>
+                </header>
+                <!-- BASE LAYOUT END -->
+                {% block content %}{% endblock %}
+                <footer class="sm-footer">
+                    <span>
+                        Your space to make progress.
+                    </span>
+                    <span>
+                        Saved on this computer
+                    </span>
+                </footer>
+            </div>
+            <dialog class="sm-modal" id="sm-modal" aria-labelledby="sm-modal-title">
+            </dialog>
+            <div class="sm-toasts" id="sm-toasts" role="status" aria-live="polite" aria-atomic="false">
+            </div>
+            <noscript>
+                <p class="sm-empty">
+                    Please enable JavaScript to use your StudyMate workspace.
+                </p>
+            </noscript>
+        </body>
+    </html>

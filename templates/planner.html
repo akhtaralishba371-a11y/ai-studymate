@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sm-main" id="sm-main" tabindex="-1">
+                    <div class="sm-page-header">
+                        <div>
+                            <span class="sm-eyebrow">
+                                YOUR WORKSPACE / STUDY PLANNER
+                            </span>
+                            <h1 class="sm-page-title">
+                                Study planner
+                            </h1>
+                            <p class="sm-page-description">
+                                Make time for what matters.
+                            </p>
+                        </div>
+                        <div class="sm-header-actions">
+                            <button type="button" class="sm-button sm-button-primary" data-add="session">
+                                <span data-icon="plus" aria-hidden="true">
+                                </span>
+                                Add study session
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sm-planner-toolbar">
+                        <button type="button" class="sm-icon-button" id="sm-prev-week" aria-label="Previous week">
+                            <span data-icon="left" aria-hidden="true">
+                            </span>
+                        </button>
+                        <button type="button" class="sm-icon-button" id="sm-next-week" aria-label="Next week">
+                            <span data-icon="chevron" aria-hidden="true">
+                            </span>
+                        </button>
+                        <button type="button" class="sm-button" id="sm-this-week">
+                            Today
+                        </button>
+                        <h2 class="sm-week-range" id="sm-week-range" aria-live="polite">
+                        </h2>
+                        <span class="sm-planner-hours" id="sm-planner-hours">
+                        </span>
+                    </div>
+                    <div class="sm-calendar-scroll" id="sm-calendar" role="region" aria-label="Weekly study calendar, scroll to see all times and days" tabindex="0">
+                    </div>
+                    <div id="sm-planner-empty">
+                    </div>
+                    <p class="sm-planner-tip">
+                        <span data-icon="info" aria-hidden="true">
+                        </span>
+                        Select any session to edit it. Your future self will thank you.
+                    </p>
+                    <section class="sm-panel sm-planner-summary">
+                        <h2 class="sm-section-label">
+                            <span>
+                                01 /
+                            </span>
+                            A little balance
+                        </h2>
+                        <div class="sm-course-breakdown" id="sm-course-breakdown">
+                        </div>
+                    </section>
+                </main>
+{% endblock %}

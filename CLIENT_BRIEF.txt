@@ -1,0 +1,119 @@
+ROLE
+You are a senior front-end engineer and award-level product designer (Awwwards SOTD / Linear / Vercel / Raycast calibre). Build the complete, production-ready front end for "AI StudyMate — A Smart Student Academic Planner" in plain HTML, CSS and vanilla JavaScript.
+
+STRICT DELIVERY RULES (non-negotiable)
+- Output is a plain project folder only: HTML files, CSS files, JS files and an assets folder. Nothing else.
+- NO build tools, NO bundlers, NO npm, NO package.json, NO node_modules, NO dist/ or build/ folders, NO minified output, NO source maps, NO config files (vite, webpack, tailwind, postcss, eslint, etc.).
+- NO frameworks or libraries: no React, Vue, Tailwind, Bootstrap, jQuery, GSAP, Chart.js. Animations only with CSS, the Web Animations API and IntersectionObserver. Charts drawn with inline SVG.
+- The only external request allowed is Google Fonts via <link>. Everything else must be local inside the project folder.
+- The project must run by simply opening index.html in a browser (file://) — no server required, no console errors.
+- Every file must be written in FULL. No placeholders, no "rest of code here", no truncated sections, no TODOs except the single AI fetch TODO described below.
+- Production quality: clean, readable, commented, consistent naming, unminified, properly indented.
+
+FILE STRUCTURE (create exactly this, nothing extra)
+AI_StudyMate/
+  index.html              (Dashboard)
+  courses.html
+  assignments.html
+  planner.html
+  performance.html
+  ai-assistant.html
+  css/
+    style.css             (design tokens, base, layout, components)
+    pages.css             (page-specific styles)
+  js/
+    store.js              (data layer: localStorage CRUD, seed data, export/import JSON)
+    ui.js                 (shared: nav, icons, toasts, modals, theme toggle, animations, validation helpers)
+    dashboard.js
+    courses.js
+    assignments.js
+    planner.js
+    performance.js
+    ai-assistant.js
+  assets/
+    images/
+      logo.svg            (custom AI StudyMate wordmark/monogram, hand-built SVG)
+      favicon.svg
+      empty-courses.svg   (empty-state illustrations, simple line style)
+      empty-assignments.svg
+      empty-planner.svg
+      empty-results.svg
+      empty-ai.svg
+    textures/
+      grain.svg           (subtle paper noise overlay)
+Each JS file wrapped in an IIFE. All CSS classes prefixed "sm-". Icons: a consistent custom inline SVG set (1.5px stroke) defined once in ui.js and injected — no icon fonts, no external sprite files (they break on file://). Reference images with relative paths (assets/images/...).
+
+PROJECT CONTEXT
+AI StudyMate is a single-student academic planner. Later this front end will be converted into Flask (Jinja) templates with a Python backend and JSON storage, so keep it template-friendly: one shared layout, page-specific content, semantic markup, form fields with proper name attributes. Mark the shared sidebar/topbar in every page with "<!-- BASE LAYOUT START -->" and "<!-- BASE LAYOUT END -->" so it can become base.html. All data persists in localStorage through store.js only, so it can later be swapped for Flask API calls with minimal change.
+
+DESIGN DIRECTION — "Quiet Academic Editorial"
+The design must NOT look AI-generated or template-like. No generic purple-blue gradients, no glassmorphism everywhere, no emoji icons, no stock SaaS dashboard look, no centered hero with three feature cards.
+- Mood: a beautifully printed academic journal meets a precision instrument. Calm, confident, focused.
+- Light theme (default): warm paper off-white (#F4F1EA range), deep ink text (#141414), ONE signature accent — electric chartreuse #D4FF3A — used sparingly like a highlighter pen on key numbers, active states and focus rings (ensure text on accent stays dark for contrast).
+- Dark theme: deep graphite (#0E0F0F), same accent. Toggle saved in localStorage, respects prefers-color-scheme.
+- Typography: "Instrument Serif" for page titles and big numbers; "Inter Tight" for UI; "JetBrains Mono" for labels, dates and data. Large confident type scale, page titles 64–96px on desktop with tight tracking, tabular figures for numbers.
+- Layout: strict 12-column grid, generous whitespace, hairline 1px rules instead of heavy shadows, asymmetric bento dashboard. Small uppercase mono section labels with index numbers ("01 — COURSES").
+- Award-level details:
+  * Paper grain overlay from assets/textures/grain.svg at very low opacity.
+  * Animated counters on stats, staggered line reveals on page titles, tiles rising in via IntersectionObserver.
+  * Magnetic hover on primary buttons, underline-draw on links, highlighter-swipe behind important numbers.
+  * Thin elegant progress rings and bars, not chunky charts.
+  * Page transitions: short clip-path wipe between pages (sessionStorage flag), under 400ms.
+  * Fully custom-styled inputs, selects, date/time pickers, checkboxes, range sliders and scrollbars — nothing browser-default.
+  * Empty states using the SVGs in assets/images with one helpful line of copy.
+  * prefers-reduced-motion disables all non-essential motion.
+- Responsive: desktop sidebar becomes a bottom tab bar at ≤768px. No horizontal scroll at 360px.
+- Accessibility: semantic landmarks, label on every input, aria-live toasts, modals with focus trap and Esc to close, WCAG AA contrast.
+
+PAGES & FEATURES
+
+1) Dashboard (index.html)
+- Greeting with current date ("Good evening, Student — Saturday, 5 December"); student name editable and saved in settings.
+- Bento grid: Active courses, Pending assignments, Completed tasks, Overall average %, Study hours this week, Next deadline with live countdown.
+- Upcoming deadlines (next 7 days) sorted by date, coloured by priority, overdue flagged.
+- "This week" mini timeline (Mon–Sun) of planned study hours.
+- Overall progress ring: completed vs total assignments.
+- Quick-add buttons (course, assignment, study session) opening modals.
+
+2) Courses (courses.html)
+- Add / view / edit / delete. Fields: title (required), code, instructor, colour tag (6 curated swatches), notes.
+- Editorial index-style list showing colour, assignment count and average mark. Search filter.
+- Delete asks for confirmation and warns if assignments are linked.
+
+3) Assignments (assignments.html)
+- Fields: title (required), course (select, required), due date (required), priority (Low/Medium/High), status (Pending/Completed), notes.
+- List view and board view (Pending / Completed) with toggle.
+- Filters by course, priority, status; sort by due date. Overdue badge. Mark-complete checkbox with a satisfying micro-animation.
+- Validation: no empty title, course required, warn (not block) on past due date.
+
+4) Study Planner (planner.html)
+- Add session: course, date, start time, duration (15–480 min), optional topic.
+- Weekly calendar grid (Mon–Sun × time slots), sessions as blocks sized by duration and coloured by course. Previous/next week and "Today" buttons.
+- Weekly total hours and per-course breakdown bars. Click a session to edit/delete.
+
+5) Performance (performance.html)
+- Add result: course, assessment name, type (Quiz/Assignment/Midterm/Final/Other), marks obtained, total marks, date.
+- Auto percentage and grade (A ≥85, B ≥70, C ≥55, D ≥45, F <45) from one config object.
+- Validation: obtained ≥ 0 and ≤ total; total > 0.
+- Summary: overall average as a big serif number, best and weakest course, per-course average bars, trend sparkline (inline SVG), sortable results table.
+
+6) AI Assistant (ai-assistant.html)
+- Large textarea with character counter (max 4000). Optional course context select.
+- Segmented control: Explain simply / Summarize / Generate MCQs (3–10 questions).
+- Output panel; MCQs as interactive cards that reveal correct/incorrect and an explanation on click.
+- States: loading (elegant shimmer/typing), empty-input error, offline error (navigator.onLine), API error, success.
+- Implement mock async askAI(mode, text, options) in ai-assistant.js returning realistic responses after ~1.2s, with exactly one comment: "// TODO: replace with fetch('/api/ai', ...) when Flask backend is ready".
+- Disclaimer under output: "AI responses are study assistance — verify important facts."
+- Recent prompts history (last 5) in localStorage.
+
+SHARED BEHAVIOUR
+- store.js: getAll(collection), getById, add, update, remove, generateId; collections: courses, assignments, sessions, results, settings. Seed realistic demo data on first load (4 courses, ~8 assignments, ~10 sessions this week, ~8 results). Settings panel with "Reset demo data", "Export data (JSON)" and "Import data (JSON)".
+- Toasts for every create/update/delete; one reusable modal component for all forms.
+- Dates via Intl.DateTimeFormat ("Mon, 8 Dec").
+- Inline validation errors under fields — never alert().
+- CSS custom properties for colours, spacing, radius, type scale and easing at :root and [data-theme="dark"].
+
+FINAL CHECK BEFORE FINISHING
+- Confirm the folder contains ONLY the files listed above.
+- Confirm every page opens via file:// with no console errors and all links/relative paths work.
+- Then give a short summary of the design tokens and how the pages map to future Flask templates and routes.

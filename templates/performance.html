@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sm-main" id="sm-main" tabindex="-1">
+                    <div class="sm-page-header">
+                        <div>
+                            <span class="sm-eyebrow">
+                                YOUR WORKSPACE / PERFORMANCE
+                            </span>
+                            <h1 class="sm-page-title">
+                                Performance
+                            </h1>
+                            <p class="sm-page-description">
+                                A clear view of your progress.
+                            </p>
+                        </div>
+                        <div class="sm-header-actions">
+                            <button type="button" class="sm-button sm-button-primary" data-add="result">
+                                <span data-icon="plus" aria-hidden="true">
+                                </span>
+                                Add result
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sm-performance-top">
+                        <section class="sm-panel sm-average-hero" data-reveal>
+                            <h2 class="sm-section-label">
+                                <span>
+                                    01 /
+                                </span>
+                                The overall picture
+                            </h2>
+                            <div class="sm-average-hero-number" id="sm-overall-number">
+                            </div>
+                            <div class="sm-average-hero-foot" id="sm-overall-grade">
+                            </div>
+                        </section>
+                        <section class="sm-panel sm-trend" data-reveal>
+                            <div class="sm-trend-title">
+                                <h2 class="sm-section-label">
+                                    <span>
+                                        02 /
+                                    </span>
+                                    Your learning curve
+                                </h2>
+                                <span data-icon="performance" aria-hidden="true">
+                                </span>
+                            </div>
+                            <div id="sm-trend-chart">
+                            </div>
+                        </section>
+                    </div>
+                    <div class="sm-performance-middle">
+                        <section class="sm-panel sm-course-performance">
+                            <h2 class="sm-section-label">
+                                <span>
+                                    03 /
+                                </span>
+                                Subject by subject
+                            </h2>
+                            <div id="sm-performance-bars">
+                            </div>
+                        </section>
+                        <section class="sm-panel sm-course-insights" id="sm-course-insights" aria-label="Course insights">
+                        </section>
+                    </div>
+                    <section class="sm-panel">
+                        <div class="sm-panel-heading">
+                            <h2 class="sm-section-label">
+                                <span>
+                                    04 /
+                                </span>
+                                The record so far
+                            </h2>
+                            <span class="sm-eyebrow">
+                                EVERY EFFORT COUNTS
+                            </span>
+                        </div>
+                        <div id="sm-results">
+                        </div>
+                    </section>
+                    <div class="sm-grade-key" id="sm-grade-key" aria-label="Grade boundaries">
+                    </div>
+                </main>
+{% endblock %}

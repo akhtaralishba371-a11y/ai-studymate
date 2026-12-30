@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sm-main" id="sm-main" tabindex="-1">
+                    <div class="sm-page-header">
+                        <div>
+                            <span class="sm-eyebrow">
+                                YOUR WORKSPACE / ASSIGNMENTS
+                            </span>
+                            <h1 class="sm-page-title">
+                                Assignments
+                            </h1>
+                            <p class="sm-page-description">
+                                Keep track of what is next.
+                            </p>
+                        </div>
+                        <div class="sm-header-actions">
+                            <button type="button" class="sm-button sm-button-primary" data-add="assignment">
+                                <span data-icon="plus" aria-hidden="true">
+                                </span>
+                                Add assignment
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sm-filter-bar">
+                        <label class="sm-sr-only" for="sm-filter-course">
+                            Filter by course
+                        </label>
+                        <select id="sm-filter-course" name="course-filter">
+                            <option value="">
+                                All courses
+                            </option>
+                        </select>
+                        <label class="sm-sr-only" for="sm-filter-priority">
+                            Filter by priority
+                        </label>
+                        <select id="sm-filter-priority" name="priority-filter">
+                            <option value="">
+                                All priorities
+                            </option>
+                            <option>
+                                High
+                            </option>
+                            <option>
+                                Medium
+                            </option>
+                            <option>
+                                Low
+                            </option>
+                        </select>
+                        <label class="sm-sr-only" for="sm-filter-status">
+                            Filter by status
+                        </label>
+                        <select id="sm-filter-status" name="status-filter">
+                            <option value="">
+                                All statuses
+                            </option>
+                            <option>
+                                Pending
+                            </option>
+                            <option>
+                                Completed
+                            </option>
+                        </select>
+                        <span class="sm-spacer">
+                        </span>
+                        <label class="sm-sr-only" for="sm-sort">
+                            Sort by due date
+                        </label>
+                        <select id="sm-sort" name="sort">
+                            <option value="earliest">
+                                Due date: earliest
+                            </option>
+                            <option value="latest">
+                                Due date: latest
+                            </option>
+                        </select>
+                    </div>
+                    <div class="sm-assignment-toolbar">
+                        <p id="sm-assignment-summary">
+                        </p>
+                        <div class="sm-segment" role="group" aria-label="Assignment view">
+                            <button type="button" data-view="list" aria-pressed="true">
+                                <span data-icon="list" aria-hidden="true">
+                                </span>
+                                List
+                            </button>
+                            <button type="button" data-view="board" aria-pressed="false">
+                                <span data-icon="board" aria-hidden="true">
+                                </span>
+                                Board
+                            </button>
+                        </div>
+                    </div>
+                    <section id="sm-assignments-list" class="sm-panel" aria-label="Assignments">
+                    </section>
+                </main>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sm-main" id="sm-main" tabindex="-1">
+                    <section class="sm-chat-welcome" aria-labelledby="sm-chat-title">
+                        <div class="sm-chat-mark">
+                            <span data-icon="brand" aria-hidden="true">
+                            </span>
+                        </div>
+                        <h1 class="sm-page-title" id="sm-chat-title">
+                            What would you like to understand?
+                        </h1>
+                        <p>
+                            Bring a question, your notes, or a little curiosity.
+                        </p>
+                    </section>
+                    <div class="sm-chat-thread" id="sm-chat-thread" role="log" aria-label="Study conversation" tabindex="0">
+                    </div>
+                    <form class="sm-chat-composer sm-composer" id="sm-ai-form" novalidate>
+                        <label class="sm-sr-only" for="sm-ai-text">
+                            Your question or study notes
+                        </label>
+                        <textarea class="sm-ai-textarea" id="sm-ai-text" name="prompt" rows="2" maxlength="4000" placeholder="Ask a question or paste your notes..." aria-describedby="sm-ai-input-error sm-character-count"></textarea>
+                        <p class="sm-field-error" id="sm-ai-input-error" aria-live="polite">
+                        </p>
+                        <div class="sm-input-footer">
+                            <span id="sm-character-count">
+                                0 / 4,000
+                            </span>
+                        </div>
+                        <div class="sm-chat-controls">
+                            <div class="sm-segment sm-ai-mode" role="group" aria-label="Study assistance mode">
+                                <button type="button" data-mode="explain" aria-pressed="true">
+                                    Explain simply
+                                </button>
+                                <button type="button" data-mode="summarize" aria-pressed="false">
+                                    Summarize
+                                </button>
+                                <button type="button" data-mode="mcq" aria-pressed="false">
+                                    Practice MCQs
+                                </button>
+                            </div>
+                            <div class="sm-chat-context">
+                                <label class="sm-sr-only" for="sm-ai-course">
+                                    Optional course context
+                                </label>
+                                <select name="courseId" id="sm-ai-course">
+                                    <option value="">
+                                        Any course
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="sm-question-field" id="sm-question-field" hidden>
+                                <label for="sm-question-count">
+                                    Questions
+                                </label>
+                                <input type="number" id="sm-question-count" name="question-count" value="5" min="3" max="10">
+                            </div>
+                            <button type="submit" class="sm-send-button" aria-label="Send message">
+                                <span data-icon="send" aria-hidden="true">
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="sm-ai-suggestions">
+                        <button type="button" data-suggestion="Explain binary trees and traversal with a simple example.">
+                            Explain binary trees
+                        </button>
+                        <button type="button" data-suggestion="Help me understand integration in calculus.">
+                            Understand integration
+                        </button>
+                        <button type="button" data-suggestion="Explain the steps of photosynthesis.">
+                            How photosynthesis works
+                        </button>
+                    </div>
+                    <p class="sm-ai-disclaimer">
+                        {{ bootstrap.ai.label }} &middot; AI responses are study assistance &mdash; verify important facts.
+                    </p>
+                </main>
+{% endblock %}

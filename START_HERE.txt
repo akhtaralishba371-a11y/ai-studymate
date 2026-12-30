@@ -1,0 +1,37 @@
+AI STUDYMATE - PYTHON VERSION
+
+1. START_STUDYMATE.bat par double-click karein.
+2. Browser khud khul jayega: http://127.0.0.1:5000
+3. Terminal window khuli rehne dein. Wahi app ka Python server hai.
+4. App band karne ke liye terminal mein Ctrl+C karein.
+
+Is Windows x64 folder mein portable Python aur dependencies included hain.
+System par Python install karna zaroori nahi. Poora folder saath rakhein,
+including .runtime, templates, static, studymate, aur data.
+
+COURSES / ASSIGNMENTS / PLANNER / RESULTS
+Sab records ab Python backend ke through data/workspace.json mein save hote
+hain. Browser refresh ya server restart ke baad data rehta hai.
+Settings se apna naam/theme badal sakte hain aur JSON backup export/import
+kar sakte hain. Import/reset se pehle backup rakhna behtar hai.
+
+AI
+Default demo mode client document ke mutabiq diya gaya hai. Yeh live AI
+model nahi hai; demo responses clearly labelled hain.
+
+Real, free local AI ke liye:
+1. Ollama install karein aur apne computer ke mutabiq model download karein.
+2. .env.example ki copy .env naam se banayein.
+3. AI_PROVIDER=ollama karein.
+4. OLLAMA_MODEL mein `ollama list` wala exact model name likhein.
+5. StudyMate restart karein.
+
+Ollama local model ke liye paid ChatGPT subscription ya API key nahi chahiye.
+Model pehli dafa download karne ke liye internet aur kaafi disk space chahiye;
+speed aur quality computer/model par depend karegi.
+
+Purana front-end project bilkul alag hai. Is folder mein uski copy se Python
+version banaya gaya hai. Apne purane browser data ko Settings > Export JSON
+se nikalein, phir is app ki Settings > Import JSON se la sakte hain.
+
+Developer details, test commands, routes aur deployment notes README.md mein hain.
